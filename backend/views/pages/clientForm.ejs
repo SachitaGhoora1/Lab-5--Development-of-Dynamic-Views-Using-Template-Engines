@@ -1,0 +1,90 @@
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/clients">Clients</a></li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <%= client && client.id ? 'Edit' : 'Add' %> Client
+                </li>
+            </ol>
+        </nav>
+        
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h3 class="h5 mb-0"><%= title %></h3>
+            </div>
+            <div class="card-body">
+                <form action="<%= formAction %>" method="<%= formMethod %>">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="fullName" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="fullName" name="fullName" 
+                                value="<%= client && client.fullName ? client.fullName : '' %>" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                value="<%= client && client.email ? client.email : '' %>" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" 
+                                value="<%= client && client.phone ? client.phone : '' %>" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="riskCategory" class="form-label">Risk Category *</label>
+                            <select class="form-select" id="riskCategory" name="riskCategory" required>
+                                <option value="">Select risk category...</option>
+                                <option value="Low" <%= client && client.riskCategory === 'Low' ? 'selected' : '' %>>Low</option>
+                                <option value="Medium" <%= client && client.riskCategory === 'Medium' ? 'selected' : '' %>>Medium</option>
+                                <option value="High" <%= client && client.riskCategory === 'High' ? 'selected' : '' %>>High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="portfolioType" class="form-label">Portfolio Type *</label>
+                            <select class="form-select" id="portfolioType" name="portfolioType" required>
+                                <option value="">Select portfolio type...</option>
+                                <option value="Conservative Growth" <%= client && client.portfolioType === 'Conservative Growth' ? 'selected' : '' %>>Conservative Growth</option>
+                                <option value="Balanced Growth" <%= client && client.portfolioType === 'Balanced Growth' ? 'selected' : '' %>>Balanced Growth</option>
+                                <option value="Aggressive Growth" <%= client && client.portfolioType === 'Aggressive Growth' ? 'selected' : '' %>>Aggressive Growth</option>
+                                <option value="Income Focus" <%= client && client.portfolioType === 'Income Focus' ? 'selected' : '' %>>Income Focus</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="investmentAmount" class="form-label">Investment Amount ($) *</label>
+                            <input type="number" class="form-control" id="investmentAmount" name="investmentAmount" 
+                                value="<%= client && client.investmentAmount ? client.investmentAmount : '' %>" min="0" step="1000" required>
+                        </div>
+                        
+                        <div class="col-12 mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2"><%= client && client.address ? client.address : '' %></textarea>
+                        </div>
+                        
+                        <% if (client && client.id) { %>
+                            <div class="col-12 mb-3">
+                                <div class="alert alert-info">
+                                    <small>
+                                        <strong>Client ID:</strong> <%= client.id %> | 
+                                        <strong>Created:</strong> <%= client.createdDate %>
+                                    </small>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                    
+                    <div class="mt-4 d-flex justify-content-between">
+                        <a href="/clients" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary"><%= buttonText %></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

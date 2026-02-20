@@ -1,0 +1,67 @@
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/clients">Clients</a></li>
+                <li class="breadcrumb-item"><a href="/clients/<%= client.id %>"><%= client.fullName %></a></li>
+                <li class="breadcrumb-item active" aria-current="page">Delete</li>
+            </ol>
+        </nav>
+        
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="h5 mb-0">Confirm Deletion</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <strong>Warning:</strong> This action cannot be undone!
+                </div>
+                
+                <p>Are you sure you want to delete the following client record?</p>
+                
+                <table class="table table-bordered">
+                    <tr>
+                        <th style="width: 200px;">Client ID</th>
+                        <td><%= client.id %></td>
+                    </tr>
+                    <tr>
+                        <th>Full Name</th>
+                        <td><%= client.fullName %></td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td><%= client.email %></td>
+                    </tr>
+                    <tr>
+                        <th>Risk Category</th>
+                        <td>
+                            <span class="badge <%= 
+                                client.riskCategory === 'Low' ? 'bg-success' : 
+                                client.riskCategory === 'Medium' ? 'bg-warning text-dark' : 
+                                'bg-danger' %>">
+                                <%= client.riskCategory %>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Investment Amount</th>
+                        <td>$<%= client.investmentAmount ? client.investmentAmount.toLocaleString() : '0' %></td>
+                    </tr>
+                    <tr>
+                        <th>Created Date</th>
+                        <td><%= client.createdDate %></td>
+                    </tr>
+                </table>
+                
+                <div class="mt-4 d-flex justify-content-between">
+                    <a href="/clients/<%= client.id %>" class="btn btn-secondary">Cancel</a>
+                    <form action="/clients/<%= client.id %>/delete" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger">Delete Client Permanently</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

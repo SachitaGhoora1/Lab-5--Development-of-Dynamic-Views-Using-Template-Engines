@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | NorthStar</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="border-bottom bg-white">
+    <div class="container py-3">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+        <div>
+          <h1 class="h4 m-0">NorthStar Advisory Services</h1>
+          <p class="m-0 text-muted small">Dynamic View Generation System</p>
+        </div>
+        <div class="text-md-end">
+          <span class="badge text-bg-secondary">EJS SSR</span>
+          <span class="badge text-bg-light border">API Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand" href="/">NorthStar</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
+              aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="primaryNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath === '/' ? 'active' : '' %>"
+               href="/"
+               aria-current="<%= currentPath === '/' ? 'page' : false %>">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/clients') ? 'active' : '' %>"
+               href="/clients"
+               aria-current="<%= currentPath.startsWith('/clients') ? 'page' : false %>">
+              Clients
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/api') ? 'active' : '' %>"
+               href="/api/clients">
+              API
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/app') ? 'active' : '' %>"
+               href="/app">
+              Frontend
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="mainContent" class="container my-4" tabindex="-1">
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-top bg-light">
+    <div class="container py-3 d-flex flex-column flex-md-row justify-content-between gap-2">
+      <small class="text-muted">© <%= new Date().getFullYear() %> NorthStar Advisory Services</small>
+      <small class="text-muted">Generated: <%= now ? now : new Date().toLocaleString() %></small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

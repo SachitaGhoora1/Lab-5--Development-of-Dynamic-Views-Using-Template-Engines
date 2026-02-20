@@ -1,0 +1,59 @@
+{
+  "clients": [
+    {
+      "id": 101,
+      "fullName": "Ava Thompson",
+      "email": "ava.thompson@northstar.example",
+      "phone": "(555) 123-4567",
+      "address": "123 Oak Street, San Francisco, CA 94105",
+      "riskCategory": "Low",
+      "portfolioType": "Conservative Growth",
+      "investmentAmount": 250000,
+      "createdDate": "2025-10-02"
+    },
+    {
+      "id": 102,
+      "fullName": "Noah Patel",
+      "email": "noah.patel@northstar.example",
+      "phone": "(555) 234-5678",
+      "address": "456 Maple Avenue, New York, NY 10001",
+      "riskCategory": "Medium",
+      "portfolioType": "Balanced Growth",
+      "investmentAmount": 500000,
+      "createdDate": "2025-10-14"
+    },
+    {
+      "id": 103,
+      "fullName": "Sophia Chen",
+      "email": "sophia.chen@northstar.example",
+      "phone": "(555) 345-6789",
+      "address": "789 Pine Road, Boston, MA 02101",
+      "riskCategory": "High",
+      "portfolioType": "Aggressive Growth",
+      "investmentAmount": 750000,
+      "createdDate": "2025-11-03"
+    },
+    {
+      "id": 104,
+      "fullName": "Liam O'Connor",
+      "email": "liam.oconnor@northstar.example",
+      "phone": "(555) 456-7890",
+      "address": "321 Cedar Lane, Austin, TX 78701",
+      "riskCategory": "Medium",
+      "portfolioType": "Income Focus",
+      "investmentAmount": 400000,
+      "createdDate": "2025-11-18"
+    },
+    {
+      "id": 105,
+      "fullName": "Sachita Ghoora",
+      "email": "sachitaghoora@gmail.com",
+      "riskCategory": "Low",
+      "createdDate": "2026-02-20",
+      "phone": "4376077806",
+      "address": "63 Lakeland Drive Etobicoke",
+      "investmentAmount": 3000,
+      "portfolioType": "Aggressive Growth"
+    }
+  ]
+}
